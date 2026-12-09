@@ -1,10 +1,10 @@
-package dev.carloshmfs.networking;
+package dev.robott11.networking;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
-import dev.carloshmfs.LatencyInfo;
-import dev.carloshmfs.ProperPingfabric;
-import dev.carloshmfs.networking.payload.PingS2CPayload;
+import dev.robott11.LatencyInfo;
+import dev.robott11.ProperPingfabric;
+import dev.robott11.networking.payload.PingS2CPayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Util;

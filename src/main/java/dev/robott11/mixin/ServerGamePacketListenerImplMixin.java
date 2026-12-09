@@ -1,6 +1,6 @@
-package dev.carloshmfs.mixin;
+package dev.robott11.mixin;
 
-import dev.carloshmfs.networking.PingPongHandler;
+import dev.robott11.networking.PingPongHandler;
 import net.minecraft.server.network.ServerPlayNetworkHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
 import org.spongepowered.asm.mixin.Mixin;

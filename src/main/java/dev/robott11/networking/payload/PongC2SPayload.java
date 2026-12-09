@@ -1,6 +1,6 @@
-package dev.carloshmfs.networking.payload;
+package dev.robott11.networking.payload;
 
-import dev.carloshmfs.ProperPingfabric;
+import dev.robott11.ProperPingfabric;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.packet.CustomPayload;

@@ -1,8 +1,8 @@
-package dev.carloshmfs;
+package dev.robott11;
 
-import dev.carloshmfs.networking.PingPongHandler;
-import dev.carloshmfs.networking.payload.PingS2CPayload;
-import dev.carloshmfs.networking.payload.PongC2SPayload;
+import dev.robott11.networking.PingPongHandler;
+import dev.robott11.networking.payload.PingS2CPayload;
+import dev.robott11.networking.payload.PongC2SPayload;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;

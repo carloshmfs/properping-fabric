@@ -1,4 +1,4 @@
-package dev.carloshmfs;
+package dev.robott11;
 
 public class LatencyInfo {
     public int averageLatency = 0;

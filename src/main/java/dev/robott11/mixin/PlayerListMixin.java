@@ -1,4 +1,4 @@
-package dev.carloshmfs.mixin;
+package dev.robott11.mixin;
 
 import net.minecraft.server.PlayerManager;
 import org.spongepowered.asm.mixin.Mixin;
