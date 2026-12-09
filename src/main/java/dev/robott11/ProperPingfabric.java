@@ -1,6 +1,6 @@
-package dev.carloshmfs;
+package dev.robott11;
 
-import dev.carloshmfs.networking.PingPongHandler;
+import dev.robott11.networking.PingPongHandler;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;

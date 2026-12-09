@@ -12,10 +12,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"dev.carloshmfs.ProperPingfabric"
+			"dev.robott11.ProperPingfabric"
 		],
 		"client": [
-			"dev.carloshmfs.ProperPingfabricClient"
+			"dev.robott11.ProperPingfabricClient"
 		]
 	},
 	"mixins": [

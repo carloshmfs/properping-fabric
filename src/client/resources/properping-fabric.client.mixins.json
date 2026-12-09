@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "dev.carloshmfs.mixin.client",
+	"package": "dev.robott11.mixin.client",
 	"compatibilityLevel": "JAVA_17",
 	"client": [
 		"PlayerTabOverlayMixin"

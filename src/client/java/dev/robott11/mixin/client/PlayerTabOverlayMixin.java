@@ -1,6 +1,6 @@
-package dev.carloshmfs.mixin.client;
+package dev.robott11.mixin.client;
 
-import dev.carloshmfs.PingOverlay;
+import dev.robott11.PingOverlay;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.PlayerTabOverlay;
 import net.minecraft.client.multiplayer.PlayerInfo;
