@@ -48,7 +48,6 @@ public class PingPongHandler {
             latencyInfo.isPending = false;
             latencyInfo.RTT_QUEUE.add(latency);
             player.latency = latencyInfo.calculateAverageLatency();
-            ProperPingfabric.LOGGER.info(player.getName().getString() + " PING: " + player.latency + "ms");
         }
     }
 
