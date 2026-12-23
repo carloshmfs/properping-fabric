@@ -1,21 +1,21 @@
 package dev.robott11.networking.payload;
 
 import dev.robott11.ProperPingfabric;
-import net.minecraft.network.RegistryByteBuf;
-import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.network.packet.CustomPayload;
-import net.minecraft.util.Identifier;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
 
-public record PongC2SPayload(long originalTime) implements CustomPayload {
-    public static final Identifier PONG_PAYLOAD_ID = Identifier.of(ProperPingfabric.MOD_ID, "pong");
-    public static final CustomPayload.Id<PongC2SPayload> ID = new CustomPayload.Id<>(PongC2SPayload.PONG_PAYLOAD_ID);
-    public static final PacketCodec<RegistryByteBuf, PongC2SPayload> CODEC = PacketCodec.of(
+public record PongC2SPayload(long originalTime) implements CustomPacketPayload {
+    public static final ResourceLocation PONG_PAYLOAD_ID = ResourceLocation.fromNamespaceAndPath(ProperPingfabric.MOD_ID, "pong");
+    public static final CustomPacketPayload.Type<PongC2SPayload> ID = new CustomPacketPayload.Type<>(PongC2SPayload.PONG_PAYLOAD_ID);
+    public static final StreamCodec<RegistryFriendlyByteBuf, PongC2SPayload> CODEC = StreamCodec.ofMember(
             (value, buf) -> buf.writeLong(value.originalTime()),
             buf -> new PongC2SPayload(buf.readLong())
     );
 
     @Override
-    public Id<? extends CustomPayload> getId() {
+    public Type<? extends CustomPacketPayload> type() {
         return PongC2SPayload.ID;
     }
 }

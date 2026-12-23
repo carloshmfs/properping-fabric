@@ -6,23 +6,23 @@ import dev.robott11.LatencyInfo;
 import dev.robott11.ProperPingfabric;
 import dev.robott11.networking.payload.PingS2CPayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.util.Util;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.Util;
 import java.time.Duration;
 import java.util.UUID;
 
 public class PingPongHandler {
     private static final Cache<UUID, LatencyInfo> latencyInfoCache = CacheBuilder.newBuilder().expireAfterWrite(Duration.ofSeconds(35)).build();
 
-    public static void handlePing(final ServerPlayerEntity player) {
+    public static void handlePing(final ServerPlayer player) {
         if (player == null) {
             return;
         }
 
-        UUID playerUUID = player.getUuid();
+        UUID playerUUID = player.getUUID();
         LatencyInfo latencyInfo = getPlayerLatencyInfo(playerUUID);
 
-        long currentTime = Util.getMeasuringTimeMs();
+        long currentTime = Util.getMillis();
         if (currentTime - latencyInfo.pingTime >= 1000 && !latencyInfo.isPending) {
             latencyInfo.isPending = true;
             latencyInfo.pingTime = currentTime;
@@ -34,9 +34,9 @@ public class PingPongHandler {
         }
     }
 
-    public static void handlePong(final ServerPlayerEntity player, long originalTime) {
-        int latency = (int) (Util.getMeasuringTimeMs() - originalTime);
-        UUID playerUUID = player.getUuid();
+    public static void handlePong(final ServerPlayer player, long originalTime) {
+        int latency = (int) (Util.getMillis() - originalTime);
+        UUID playerUUID = player.getUUID();
         LatencyInfo latencyInfo = getPlayerLatencyInfo(playerUUID);
 
         if (latencyInfo.isPending && latencyInfo.challenge == originalTime) {
