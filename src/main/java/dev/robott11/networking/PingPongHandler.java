@@ -4,6 +4,7 @@ import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import dev.robott11.LatencyInfo;
 import dev.robott11.ProperPingfabric;
+import dev.robott11.mixin.ServerCommonPacketListenerImplAccessor;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.Util;
@@ -47,8 +48,7 @@ public class PingPongHandler {
         if (latencyInfo.isPending && latencyInfo.challenge == originalTime) {
             latencyInfo.isPending = false;
             latencyInfo.RTT_QUEUE.add(latency);
-            player.latency = latencyInfo.calculateAverageLatency();
-            ProperPingfabric.LOGGER.info(player.getName().getString() + " PING: " + player.latency + "ms");
+            ((ServerCommonPacketListenerImplAccessor) player.connection).setLatency(latencyInfo.calculateAverageLatency());
         }
     }
 
