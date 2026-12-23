@@ -3,11 +3,9 @@ package dev.robott11.networking;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import dev.robott11.LatencyInfo;
-import dev.robott11.ProperPingfabric;
-import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
+import dev.robott11.networking.payload.PingS2CPayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.Util;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.time.Duration;
@@ -30,10 +28,7 @@ public class PingPongHandler {
             latencyInfo.pingTime = currentTime;
             latencyInfo.challenge = currentTime;
 
-            FriendlyByteBuf buf = PacketByteBufs.create();
-            buf.writeLong(currentTime);
-            buf.writeInt(latencyInfo.averageLatency);
-            ServerPlayNetworking.send(player, ProperPingfabric.PING_S2C_PACKET_ID, buf);
+            ServerPlayNetworking.send(player, new PingS2CPayload(currentTime, latencyInfo.averageLatency));
 
             latencyInfoCache.put(playerUUID, latencyInfo);
         }
@@ -47,8 +42,7 @@ public class PingPongHandler {
         if (latencyInfo.isPending && latencyInfo.challenge == originalTime) {
             latencyInfo.isPending = false;
             latencyInfo.RTT_QUEUE.add(latency);
-            player.latency = latencyInfo.calculateAverageLatency();
-            ProperPingfabric.LOGGER.info(player.getName().getString() + " PING: " + player.latency + "ms");
+            latencyInfo.calculateAverageLatency();
         }
     }
 

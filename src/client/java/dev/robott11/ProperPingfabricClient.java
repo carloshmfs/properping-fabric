@@ -1,26 +1,16 @@
 package dev.robott11;
 
+import dev.robott11.networking.payload.PingS2CPayload;
+import dev.robott11.networking.payload.PongC2SPayload;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
-import net.fabricmc.fabric.api.networking.v1.PacketSender;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.network.FriendlyByteBuf;
 
 public class ProperPingfabricClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		ClientPlayConnectionEvents.JOIN.register(((handler, sender, client) -> {
-			ClientPlayNetworking.registerGlobalReceiver(ProperPingfabric.PING_S2C_PACKET_ID, (Minecraft client2, ClientPacketListener handler2, FriendlyByteBuf buf, PacketSender responseSender) -> {
-				long originalTime = buf.readLong();
-				PingOverlay.getInstance().averageLatency = buf.readInt();
-
-				FriendlyByteBuf packetBuf = PacketByteBufs.create();
-				packetBuf.writeLong(originalTime);
-				ClientPlayNetworking.send(ProperPingfabric.PONG_C2S_PACKET_ID, packetBuf);
-			});
-		}));
+		ClientPlayNetworking.registerGlobalReceiver(PingS2CPayload.TYPE, (payload, context) -> {
+			PingOverlay.getInstance().averageLatency = payload.averageLatency();
+			context.responseSender().sendPacket(new PongC2SPayload(payload.originalTime()));
+		});
 	}
 }
